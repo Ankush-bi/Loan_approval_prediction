@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Loan Approval</h2>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/project">Project</a></li>
+        <li><a href="/history">History</a></li>
+        <li><a href="/contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Loan Prediction</h1>
+
+    <form method="POST">
+
+        <input type="number" name="income" placeholder="Income" required>
+
+        <input type="number" name="credit_score" placeholder="Credit Score" required>
+
+        <input type="number" name="loan_amount" placeholder="Loan Amount" required>
+
+        <input type="number" name="years_employed" placeholder="Years Employed" required>
+
+        <input type="number" name="points" placeholder="Points" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <h2>{{ prediction }}</h2>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
