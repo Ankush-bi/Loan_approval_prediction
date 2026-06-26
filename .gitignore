@@ -1,34 +1,28 @@
 # Virtual Environment
-loan_approve/
-venv/
-.venv/
-env/
+loan_aprove/
 
 # Dataset
 Data/
 
-# Python Cache
+# Model (agar upload nahi karna)
+model/
+
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
 # VS Code
 .vscode/
 
-# Environment Variables
+# Environment
 .env
 
-# OS Files
+# Logs
+*.log
+
+# OS
 .DS_Store
 Thumbs.db
-
-# Model Files (Agar GitHub par upload nahi karna)
-*.joblib
-*.pkl
-*.lb
-
-# Log Files
-*.log
