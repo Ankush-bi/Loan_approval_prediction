@@ -1,42 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>About</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends 'base.html' %} {% block title %}About - Loan Approval{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">About the system</span>
+      <h1>About this project</h1>
+      <p>
+        This Loan Approval Prediction System demonstrates how machine learning
+        can support smarter lending decisions by evaluating application details
+        and estimating approval likelihood.
+      </p>
+    </div>
 
-<nav>
-    <h2>Loan Approval</h2>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/project">Project</a></li>
-        <li><a href="/history">History</a></li>
-        <li><a href="/contact">Contact</a></li>
-    </ul>
-</nav>
-
-<div class="container">
-    <h1>About Project</h1>
-
-    <p>
-        This Loan Approval Prediction System uses Machine Learning
-        to determine whether a customer's loan request should be approved.
-    </p>
-
-    <h2>Dataset Features</h2>
-
-    <ul>
-        <li>Income</li>
-        <li>Credit Score</li>
-        <li>Loan Amount</li>
-        <li>Years Employed</li>
-        <li>Points</li>
-    </ul>
-
-</div>
-
-</body>
-</html>
+    <div class="info-grid">
+      <div>
+        <h2>How it works</h2>
+        <p>
+          The model is trained on historical loan applications and uses key
+          features to identify approval patterns.
+        </p>
+        <ul class="info-list">
+          <li>Income and earning stability</li>
+          <li>Credit score and financial history</li>
+          <li>Requested loan amount</li>
+          <li>Employment duration</li>
+          <li>Additional scoring metrics</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you get</h2>
+        <p>
+          A lightweight interface for collecting application inputs and
+          reviewing prediction results in real time.
+        </p>
+        <div class="stats-card">
+          <h3>Trusted features</h3>
+          <p>
+            Clean, transparent forms and results that help you focus on the most
+            important decision factors.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

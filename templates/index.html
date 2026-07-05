@@ -1,29 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Approval System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-
-<nav>
-    <h2>Loan Approval</h2>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/project">Project</a></li>
-        <li><a href="/history">History</a></li>
-        <li><a href="/contact">Contact</a></li>
-    </ul>
-</nav>
-
+{% extends 'base.html' %} {% block title %}Home - Loan Approval{% endblock %} {%
+block content %}
 <section class="hero">
-    <h1>Loan Approval Prediction System</h1>
-    <p>Predict whether a loan application will be approved using Machine Learning.</p>
-    <a href="/project" class="btn">Try Prediction</a>
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <span class="eyebrow">Smart lending made simple</span>
+      <h1>Loan Approval Prediction System</h1>
+      <p>
+        Use machine learning to evaluate loan applications quickly and
+        confidently.
+      </p>
+      <div class="hero-actions">
+        <a href="/project" class="btn btn-primary">Try Prediction</a>
+        <a href="/about" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <article class="feature-card">
+        <h3>Fast decisions</h3>
+        <p>
+          Analyze applications instantly with a data-driven prediction model.
+        </p>
+      </article>
+      <article class="feature-card">
+        <h3>Clear insights</h3>
+        <p>Understand key metrics behind approval recommendations.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Modern design</h3>
+        <p>A clean dashboard-style interface for borrowers and teams.</p>
+      </article>
+    </div>
+  </div>
 </section>
-
-</body>
-</html>
+{% endblock %}

@@ -1,50 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Loan Prediction</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends 'base.html' %}
 
-<nav>
-    <h2>Loan Approval</h2>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/project">Project</a></li>
-        <li><a href="/history">History</a></li>
-        <li><a href="/contact">Contact</a></li>
-    </ul>
-</nav>
+{% block title %}Predict Loan Approval{% endblock %}
 
-<div class="container">
+{% block content %}
+<section class="page-section">
+    <div class="container split-grid">
+        <div class="form-panel">
+            <div class="section-header">
+                <span class="eyebrow">Predict</span>
+                <h1>Loan prediction</h1>
+                <p>Enter applicant details to see whether the loan is likely to be approved.</p>
+            </div>
 
-    <h1>Loan Prediction</h1>
+            <form method="POST" class="prediction-form">
+                <label>
+                    Income
+                    <input type="number" name="income" placeholder="Income" min="0" required>
+                </label>
+                <label>
+                    Credit Score
+                    <input type="number" name="credit_score" placeholder="Credit Score" min="0" max="1000" required>
+                </label>
+                <label>
+                    Loan Amount
+                    <input type="number" name="loan_amount" placeholder="Loan Amount" min="0" required>
+                </label>
+                <label>
+                    Years Employed
+                    <input type="number" name="years_employed" placeholder="Years Employed" min="0" required>
+                </label>
+                <label>
+                    Points
+                    <input type="number" name="points" placeholder="Points" min="0" required>
+                </label>
+                <button type="submit" class="btn btn-primary">Submit Prediction</button>
+            </form>
 
-    <form method="POST">
-
-        <input type="number" name="income" placeholder="Income" required>
-
-        <input type="number" name="credit_score" placeholder="Credit Score" required>
-
-        <input type="number" name="loan_amount" placeholder="Loan Amount" required>
-
-        <input type="number" name="years_employed" placeholder="Years Employed" required>
-
-        <input type="number" name="points" placeholder="Points" required>
-
-        <button type="submit">Predict</button>
-
-    </form>
-
-    {% if prediction %}
-        <div class="result">
-            <h2>{{ prediction }}</h2>
+            {% if prediction %}
+            <div class="result-card">
+                <h2>Prediction result</h2>
+                <p>{{ prediction }}</p>
+            </div>
+            {% endif %}
         </div>
-    {% endif %}
 
-</div>
-
-</body>
-</html>
+        <aside class="info-panel">
+            <h2>Need help?</h2>
+            <p>This model uses common lending attributes to estimate approval likelihood. Use realistic values for better results.</p>
+            <ul class="info-list">
+                <li>Give income in yearly terms</li>
+                <li>Use credit score ranges consistent with your region</li>
+                <li>Keep loan amount relative to income</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}
